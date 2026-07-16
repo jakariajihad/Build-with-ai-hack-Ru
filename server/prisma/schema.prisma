@@ -1,0 +1,18 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model IdeaReport {
+  id                 String   @id @default(uuid())
+  title              String
+  description        String
+  uniquenessScore    Int
+  innovationVerdict  String
+  reportData         Json     // Stores the full analysis JSON object
+  createdAt          DateTime @default(now())
+}
